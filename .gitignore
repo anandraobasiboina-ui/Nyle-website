@@ -1,0 +1,6 @@
+.DS_Store
+.vercel/
+*.zip
+.env
+.env.*
+!.env.example

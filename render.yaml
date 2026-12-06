@@ -1,0 +1,64 @@
+services:
+  - type: pserv
+    name: nyle-engineering-db
+    runtime: image
+    plan: 0.5c-512mb
+    image:
+      url: docker.io/library/mysql:8.4
+    disk:
+      name: mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 1
+    envVars:
+      - key: MYSQL_DATABASE
+        value: nyle_engineering
+      - key: MYSQL_USER
+        value: nyle_wp
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+  - type: web
+    name: nyle-engineering-wordpress
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    disk:
+      name: wordpress-uploads
+      mountPath: /var/www/html/wp-content/uploads
+      sizeGB: 1
+    envVars:
+      - key: WORDPRESS_DB_HOST
+        fromService:
+          name: nyle-engineering-db
+          type: pserv
+          property: hostport
+      - key: WORDPRESS_DB_NAME
+        value: nyle_engineering
+      - key: WORDPRESS_DB_USER
+        value: nyle_wp
+      - key: WORDPRESS_DB_PASSWORD
+        fromService:
+          name: nyle-engineering-db
+          type: pserv
+          envVarKey: MYSQL_PASSWORD
+      - key: WORDPRESS_DB_CHARSET
+        value: utf8mb4
+      - key: WORDPRESS_AUTH_KEY
+        generateValue: true
+      - key: WORDPRESS_SECURE_AUTH_KEY
+        generateValue: true
+      - key: WORDPRESS_LOGGED_IN_KEY
+        generateValue: true
+      - key: WORDPRESS_NONCE_KEY
+        generateValue: true
+      - key: WORDPRESS_AUTH_SALT
+        generateValue: true
+      - key: WORDPRESS_SECURE_AUTH_SALT
+        generateValue: true
+      - key: WORDPRESS_LOGGED_IN_SALT
+        generateValue: true
+      - key: WORDPRESS_NONCE_SALT
+        generateValue: true
