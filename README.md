@@ -1,4 +1,6 @@
-# Nyle Engineering Solutions — WordPress Theme & Core Plugin
+# Nyle-
+
+## Nyle Engineering Solutions — WordPress Theme & Core Plugin
 
 Complete WordPress conversion (PHP 8+ / WordPress 6+) of the **Nyle Engineering Solutions** website, including:
 - **Theme (`nyle-engineering-theme/`)**: Responsive industrial UI, company logo & favicon, SEO metadata & JSON-LD Schema, and multi-discipline sections (**Piping [SP3D & AVEVA E3D]**, **Civil & Structural**, **Electrical & Instrumentation**, **Internships**, **Team**, **Careers**, and **Engineering Services**).
