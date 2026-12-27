@@ -46,6 +46,12 @@ The `vercel-preview/` folder is a static-only rendering of the site for sharing 
 
 To deploy it on Vercel, import the Git repository and set **Root Directory** to `vercel-preview`. Vercel serves the static files from `public/`; the shareable `.vercel.app` URL is generated after deployment.
 
+## SEO
+
+- WordPress titles, descriptions, canonical, social tags, structured data, robots and sitemap rules are in `nyle-engineering-theme/inc/seo.php`. They switch off when Yoast, Rank Math, AIOSEO or SEOPress is active.
+- Each course, internship and job has its own page (`/courses/...`, `/internships/...`, `/careers/...`). Write its full text in the editor and a short **Excerpt** for the home page card.
+- The static copy has its own tags in the `<head>` of `vercel-preview/public/index.html`, plus `robots.txt` and `sitemap.xml`. They name `https://www.nyleengineeringsolutions.com/`, so update them if the domain changes, and keep the course list in the structured data in step with the cards.
+
 ## Sharing this project
 
 The repository contains the theme and plugin source folders, the static Vercel preview, and deployment files. ZIP archives and generated Vercel deployment state are intentionally not committed. The Vercel preview is visual-only; use the WordPress theme and plugin for a full WordPress installation.

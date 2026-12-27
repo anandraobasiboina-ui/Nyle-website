@@ -47,10 +47,11 @@ class Nyle_Enquiries {
         foreach ($posts as $p) {
             $item = [
                 'id' => $p->ID,
-                'title' => $p->post_title,
-                'summary' => wp_strip_all_tags($p->post_content),
+                'title' => html_entity_decode($p->post_title, ENT_QUOTES, 'UTF-8'),
+                'url' => get_permalink($p),
+                'summary' => html_entity_decode(Nyle_Post_Types::summary($p), ENT_QUOTES, 'UTF-8'),
             ];
-            $haystack = strtolower($item['title'] . ' ' . $item['summary']);
+            $haystack = strtolower($item['title'] . ' ' . $item['summary'] . ' ' . wp_strip_all_tags($p->post_content));
             foreach ($meta_keys as $key) {
                 $clean = str_replace('_nyle_', '', $key);
                 $val = (string) get_post_meta($p->ID, $key, true);
