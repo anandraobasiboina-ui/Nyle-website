@@ -12,7 +12,7 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
 <div class="hero"><div class="wrap">
   <div class="hero-copy">
     <p class="eyebrow hero-anim" style="--delay:40ms"><span class="eyebrow-dot" aria-hidden="true"></span>Industrial Training &bull; EPC Internships &bull; Engineering Services</p>
-    <h1 class="hero-anim" style="--delay:110ms">Piping, Civil &amp; Structural, Electrical &amp; Instrumentation Industrial Training</h1>
+    <h1 class="hero-anim" style="--delay:110ms">Plant Engineering Training in Piping, Civil &amp; Structural, Electrical &amp; Instrumentation Design</h1>
     <p class="hero-lead hero-anim" style="--delay:180ms">Job-ready industrial engineering training, live project internships, and career pathways from Nyle Engineering Solutions — covering Piping (SP3D, AVEVA E3D &amp; Plant 3D), Civil &amp; Structural design, Electrical systems, and Instrumentation &amp; P&amp;ID workflows.</p>
     <div class="cta hero-anim" style="--delay:250ms">
       <a class="btn" href="#courses">Explore courses <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
@@ -91,8 +91,8 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
   <div class="section-head" data-reveal>
     <div>
       <span class="section-kicker">Industrial Training</span>
-      <h2 class="t">Courses under our industrial training</h2>
-      <p class="lead">Search or browse courses across Piping, Civil &amp; Structural, Electrical, and Instrumentation — including SP3D, AVEVA E3D, AutoCAD Plant 3D &amp; P&amp;ID.</p>
+      <h2 class="t">Plant engineering training courses</h2>
+      <p class="lead">Search or browse courses in piping designing, electrical designing, instrumentation designing, and civil &amp; structural design — including SP3D training, AVEVA E3D training, AutoCAD Plant 3D training, P&amp;ID training, Tekla training, and STAAD.Pro training.</p>
     </div>
     <div class="search-box">
       <input id="catalogSearch" type="search" placeholder="Search SP3D, E3D, piping, civil, electrical..." aria-label="Search courses and programs">
@@ -112,8 +112,8 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
             <span class="tag"><?php echo esc_html($dur); ?></span>
             <span class="tag"><?php echo esc_html($mode); ?></span>
           </div>
-          <h3><?php echo esc_html($c->post_title); ?></h3>
-          <p><?php echo esc_html(wp_strip_all_tags($c->post_content)); ?></p>
+          <h3><a href="<?php echo esc_url(get_permalink($c)); ?>"><?php echo esc_html($c->post_title); ?></a></h3>
+          <p><?php echo esc_html(nyle_summary($c)); ?></p>
         </div>
         <div class="program-actions">
           <span>Level: <?php echo esc_html($lvl); ?></span>
@@ -127,14 +127,14 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
 <section class="alt" id="about"><div class="wrap two">
   <div data-reveal>
     <div class="about-brand">
-      <img src="<?php echo esc_url($logo_url); ?>" alt="Nyle Engineering Solutions logo" width="110" height="74">
+      <img src="<?php echo esc_url($logo_url); ?>" alt="Nyle Engineering Solutions logo" width="110" height="74" loading="lazy">
       <div><strong>Nyle Engineering Solutions</strong><br><small style="color:var(--muted)">Training &bull; Internships &bull; Engineering Services</small></div>
     </div>
     <span class="section-kicker">Multidisciplinary Approach</span>
     <h2 class="t">Multi-discipline industrial engineering training</h2>
     <p><strong>Nyle Engineering Solutions</strong> trains mechanical, civil, electrical, instrumentation, and chemical engineers on real-world EPC plant engineering workflows — uniting all core project disciplines in one integrated curriculum.</p>
-    <p>Under <strong>Piping</strong>, trainees learn equipment layout, pipeline routing, ASME codes, SP3D, AVEVA E3D, and AutoCAD Plant 3D. Under <strong>Civil &amp; Structural</strong>, you master steel pipe racks, equipment foundations, platforms, and structural coordination.</p>
-    <p>Under <strong>Electrical &amp; Instrumentation</strong>, you cover P&amp;IDs, instrument hook-ups, control loops, cable tray routing, earthing layouts, and deliverables used across oil &amp; gas, power, and process industries.</p>
+    <p>In <strong>piping designing</strong>, trainees learn equipment layout, pipeline routing, ASME codes, SP3D, AVEVA E3D, and AutoCAD Plant 3D. Under <strong>Civil &amp; Structural</strong>, you master steel pipe racks, equipment foundations, platforms, and structural coordination. Civil &amp; structural training also includes Tekla and STAAD.Pro.</p>
+    <p>In <strong>electrical designing</strong> and <strong>instrumentation designing</strong>, you cover P&amp;IDs, instrument hook-ups, control loops, cable tray routing, earthing layouts, and deliverables used across oil &amp; gas, power, and process industries.</p>
   </div>
   <div class="plant" aria-hidden="true" data-reveal style="--stagger:1">
     <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
@@ -165,6 +165,8 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
         <span class="tool-chip"><b>AutoCAD P&amp;ID</b> Intelligent Diagrams</span>
         <span class="tool-chip"><b>ASME B31.3</b> Process Piping</span>
         <span class="tool-chip"><b>ASME B31.4 / B31.8</b> Pipelines</span>
+        <span class="tool-chip"><b>Tekla</b> Structural Modelling</span>
+        <span class="tool-chip"><b>STAAD.Pro</b> Structural Analysis</span>
         <span class="tool-chip"><b>Pipe Racks</b> Steel &amp; Foundations</span>
         <span class="tool-chip"><b>E&amp;I</b> Cable Trays &amp; Loops</span>
         <span class="tool-chip"><b>MTO &amp; BOM</b> Isometrics &amp; GA</span>
@@ -176,6 +178,8 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
         <span class="tool-chip"><b>AutoCAD P&amp;ID</b> Intelligent Diagrams</span>
         <span class="tool-chip"><b>ASME B31.3</b> Process Piping</span>
         <span class="tool-chip"><b>ASME B31.4 / B31.8</b> Pipelines</span>
+        <span class="tool-chip"><b>Tekla</b> Structural Modelling</span>
+        <span class="tool-chip"><b>STAAD.Pro</b> Structural Analysis</span>
         <span class="tool-chip"><b>Pipe Racks</b> Steel &amp; Foundations</span>
         <span class="tool-chip"><b>E&amp;I</b> Cable Trays &amp; Loops</span>
         <span class="tool-chip"><b>MTO &amp; BOM</b> Isometrics &amp; GA</span>
@@ -222,8 +226,8 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
             <span class="tag"><?php echo esc_html($dur); ?></span>
             <span class="tag"><?php echo esc_html($mode); ?></span>
           </div>
-          <h3><?php echo esc_html($i->post_title); ?></h3>
-          <p><?php echo esc_html(wp_strip_all_tags($i->post_content)); ?></p>
+          <h3><a href="<?php echo esc_url(get_permalink($i)); ?>"><?php echo esc_html($i->post_title); ?></a></h3>
+          <p><?php echo esc_html(nyle_summary($i)); ?></p>
           <p><strong>Eligibility:</strong> <?php echo esc_html($elig); ?></p>
         </div>
         <div class="program-actions">
@@ -254,7 +258,7 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
         </div>
         <h3><?php echo esc_html($e->post_title); ?></h3>
         <p style="font-weight:600;color:var(--ink);margin-bottom:8px"><?php echo esc_html($role); ?></p>
-        <p><?php echo esc_html(wp_strip_all_tags($e->post_content)); ?></p>
+        <p><?php echo esc_html(nyle_summary($e)); ?></p>
       </article>
     <?php endforeach; ?>
   </div>
@@ -287,8 +291,8 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
             <span class="tag"><?php echo esc_html($jtype); ?></span>
             <span class="tag"><?php echo esc_html($exp); ?></span>
           </div>
-          <h3><?php echo esc_html($j->post_title); ?></h3>
-          <p><?php echo esc_html(wp_strip_all_tags($j->post_content)); ?></p>
+          <h3><a href="<?php echo esc_url(get_permalink($j)); ?>"><?php echo esc_html($j->post_title); ?></a></h3>
+          <p><?php echo esc_html(nyle_summary($j)); ?></p>
           <p><strong>Location:</strong> <?php echo esc_html($loc); ?></p>
         </div>
         <div class="program-actions">
@@ -324,8 +328,10 @@ $logo_url = get_template_directory_uri() . '/assets/images/nyle-logo.jpg';
   </div>
   <div class="mods" style="margin-top:28px;--stagger:1" data-reveal>
     <details open><summary>What disciplines are covered in Nyle Engineering Solutions training?</summary><p>We provide industrial training across Piping Engineering (including SP3D, AVEVA E3D, and AutoCAD Plant 3D), Civil &amp; Structural Design, Electrical Systems, and Instrumentation &amp; Control (including AutoCAD P&amp;ID).</p></details>
-    <details><summary>Are SP3D and AVEVA E3D courses included?</summary><p>Yes. Both SP3D (SmartPlant 3D) and AVEVA E3D (Everything3D) are dedicated 8-week courses covering equipment, piping, structural pipe racks, cable trays, and isometric deliverables.</p></details>
-    <details><summary>How are enquiries and mobile numbers sent to the admin?</summary><p>Every enquiry, internship application, job application, or member registration sends the visitor's mobile number directly into WordPress Admin, emails the admin, and optionally triggers an instant WhatsApp/SMS webhook.</p></details>
+    <details><summary>Do you offer SP3D, E3D, Plant 3D and P&amp;ID training?</summary><p>Yes. Both SP3D (SmartPlant 3D) and AVEVA E3D (Everything3D) are dedicated 8-week courses covering equipment, piping, structural pipe racks, cable trays, and isometric deliverables. AutoCAD Plant 3D and P&amp;ID drafting are taught together in a separate course.</p></details>
+    <details><summary>Do you offer Tekla and STAAD.Pro training?</summary><p>Yes. We teach both Tekla and STAAD.Pro as part of our civil &amp; structural training. Send us an enquiry for batch details.</p></details>
+    <details><summary>Are courses taught online or in the classroom?</summary><p>Courses run as classroom and live online batches. Each course page lists its duration, mode, and level.</p></details>
+    <details><summary>Who can apply for an internship?</summary><p>Engineering students, graduates, and diploma holders can apply. Each internship lists the branches it accepts, its duration, and whether it is on-site or hybrid.</p></details>
   </div>
 </div></section>
 

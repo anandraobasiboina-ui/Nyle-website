@@ -2,10 +2,11 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-$phone = get_option('nyle_company_phone', '+91 XXXXX XXXXX');
+$phone = nyle_company_phone();
 $email = get_option('nyle_company_email', get_option('admin_email'));
-$city  = get_option('nyle_company_city', 'Your City, India');
-$icon  = get_template_directory_uri() . '/assets/images/nyle-icon.png';
+$city  = nyle_company_city();
+$icon  = get_template_directory_uri() . '/assets/images/nyle-icon-96.png';
+$home  = is_front_page() ? '' : home_url('/'); // section links must lead back to the home page from other pages
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -19,27 +20,27 @@ $icon  = get_template_directory_uri() . '/assets/images/nyle-icon.png';
 <div class="announce-bar" aria-label="Highlights">
   <div class="announce-track">
     <div class="announce-group">
-      <a href="#courses">Piping Engineering (SP3D &amp; AVEVA E3D) Industrial Batches</a><span>&#10022;</span>
-      <a href="#courses">Civil &amp; Structural Steel Pipe Rack Design</a><span>&#10022;</span>
-      <a href="#courses">Electrical &amp; Instrumentation P&amp;ID Workflows</a><span>&#10022;</span>
-      <a href="#internships">Live EPC Plant Engineering Internships Open</a><span>&#10022;</span>
-      <a href="#careers">Direct Company Roles &amp; Trainer Openings</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#courses'); ?>">Piping Engineering (SP3D &amp; AVEVA E3D) Industrial Batches</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#courses'); ?>">Civil &amp; Structural Steel Pipe Rack Design</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#courses'); ?>">Electrical &amp; Instrumentation P&amp;ID Workflows</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#internships'); ?>">Live EPC Plant Engineering Internships Open</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#careers'); ?>">Direct Company Roles &amp; Trainer Openings</a><span>&#10022;</span>
     </div>
     <div class="announce-group" aria-hidden="true">
-      <a href="#courses" tabindex="-1">Piping Engineering (SP3D &amp; AVEVA E3D) Industrial Batches</a><span>&#10022;</span>
-      <a href="#courses" tabindex="-1">Civil &amp; Structural Steel Pipe Rack Design</a><span>&#10022;</span>
-      <a href="#courses" tabindex="-1">Electrical &amp; Instrumentation P&amp;ID Workflows</a><span>&#10022;</span>
-      <a href="#internships" tabindex="-1">Live EPC Plant Engineering Internships Open</a><span>&#10022;</span>
-      <a href="#careers" tabindex="-1">Direct Company Roles &amp; Trainer Openings</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#courses'); ?>" tabindex="-1">Piping Engineering (SP3D &amp; AVEVA E3D) Industrial Batches</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#courses'); ?>" tabindex="-1">Civil &amp; Structural Steel Pipe Rack Design</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#courses'); ?>" tabindex="-1">Electrical &amp; Instrumentation P&amp;ID Workflows</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#internships'); ?>" tabindex="-1">Live EPC Plant Engineering Internships Open</a><span>&#10022;</span>
+      <a href="<?php echo esc_url($home . '#careers'); ?>" tabindex="-1">Direct Company Roles &amp; Trainer Openings</a><span>&#10022;</span>
     </div>
   </div>
 </div>
 
 <div class="topbar"><div class="wrap">
   <div class="topbar-info">
-    <span><b>Call:</b> <?php echo esc_html($phone); ?></span>
+    <?php if ($phone !== '') : ?><span><b>Call:</b> <a href="<?php echo esc_url('tel:' . preg_replace('/[^\d+]/', '', $phone)); ?>"><?php echo esc_html($phone); ?></a></span><?php endif; ?>
     <span><b>Email:</b> <?php echo esc_html($email); ?></span>
-    <span><b>Location:</b> <?php echo esc_html($city); ?></span>
+    <?php if ($city !== '') : ?><span><b>Location:</b> <?php echo esc_html($city); ?></span><?php endif; ?>
   </div>
   <div>
     <?php if (is_user_logged_in()) : ?>
@@ -60,17 +61,17 @@ $icon  = get_template_directory_uri() . '/assets/images/nyle-icon.png';
   </a>
   <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
   <nav id="main-nav" aria-label="Main"><ul class="nav-links">
-    <li><a href="#courses">Courses</a></li>
-    <li><a href="#about">Disciplines</a></li>
-    <li><a href="#curriculum">Modules</a></li>
-    <li><a href="#internships">Internships</a></li>
-    <li><a href="#team">Team</a></li>
-    <li><a href="#careers">Careers</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#faq">FAQ</a></li>
+    <li><a href="<?php echo esc_url($home . '#courses'); ?>">Courses</a></li>
+    <li><a href="<?php echo esc_url($home . '#about'); ?>">Disciplines</a></li>
+    <li><a href="<?php echo esc_url($home . '#curriculum'); ?>">Modules</a></li>
+    <li><a href="<?php echo esc_url($home . '#internships'); ?>">Internships</a></li>
+    <li><a href="<?php echo esc_url($home . '#team'); ?>">Team</a></li>
+    <li><a href="<?php echo esc_url($home . '#careers'); ?>">Careers</a></li>
+    <li><a href="<?php echo esc_url($home . '#services'); ?>">Services</a></li>
+    <li><a href="<?php echo esc_url($home . '#faq'); ?>">FAQ</a></li>
   </ul></nav>
   <div class="nav-actions">
-    <a class="btn sm" href="#enquire">Enquire now</a>
+    <a class="btn sm" href="<?php echo esc_url($home . '#enquire'); ?>">Enquire now</a>
   </div>
 </div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>

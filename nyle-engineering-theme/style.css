@@ -3,7 +3,7 @@ Theme Name: Nyle Engineering Solutions
 Theme URI: https://www.nyleengineeringsolutions.com/
 Author: Nyle Engineering Solutions
 Description: Custom WordPress theme for Nyle Engineering Solutions — Piping (SP3D & AVEVA E3D), Civil & Structural, Electrical & Instrumentation Industrial Training, Internships, Careers, and Engineering Services.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.0
 Requires PHP: 8.0
 Text Domain: nyle-engineering
@@ -175,6 +175,8 @@ h2.t{font-family:var(--font-serif);font-size:clamp(28px,3.3vw,40px);letter-spaci
 .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .tag.accent{background:rgba(200,16,46,.1);border-color:rgba(200,16,46,.24);color:var(--red)}
 .program-card h3{margin:0;font-size:20px;line-height:1.28;font-weight:700;letter-spacing:-.01em}
+.program-card h3 a{text-decoration:none}
+.program-card h3 a:hover{color:var(--red);text-decoration:underline}
 .program-card p{margin:0;color:var(--muted);font-size:15px}
 .program-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
 
@@ -210,6 +212,20 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
 .grid4 p,.grid3 p{margin:0;color:var(--muted);font-size:15px}
 @media(max-width:960px){.grid4,.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.grid4,.grid3{grid-template-columns:1fr}}
+
+/* Single pages */
+.entry{padding-top:40px;padding-bottom:72px}
+.entry article{margin-bottom:36px}
+.entry h1{font-family:var(--font-serif);font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:500;margin:0 0 20px}
+.entry-content{max-width:70ch;margin-bottom:28px;font-size:17px}
+.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumbs a{display:inline;font-size:inherit}
+.entry-facts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.entry-facts div{padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.entry-facts dt{font-size:12px;font-weight:700;color:var(--muted)}
+.entry-facts dd{margin:2px 0 0;font-weight:700}
+.entry-more{border-top:1px solid var(--line);padding-top:24px}
+.entry-more h2{font-size:20px;margin:0 0 12px}
 
 .roles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .roles span{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600;font-size:14px;transition:transform .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease)}

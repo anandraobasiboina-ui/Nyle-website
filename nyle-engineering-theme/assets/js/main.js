@@ -204,7 +204,7 @@
                 <span class="tag">${escapeHtml(c.duration || '6 Weeks')}</span>
                 <span class="tag">${escapeHtml(c.mode || 'Classroom & Live Online')}</span>
               </div>
-              <h3>${escapeHtml(c.title)}</h3>
+              <h3><a href="${escapeHtml(c.url)}">${escapeHtml(c.title)}</a></h3>
               <p>${escapeHtml(c.summary)}</p>
             </div>
             <div class="program-actions">
@@ -228,7 +228,7 @@
               <span class="tag">${escapeHtml(i.duration || '3 Months')}</span>
               <span class="tag">${escapeHtml(i.mode || 'On-site / Hybrid')}</span>
             </div>
-            <h3>${escapeHtml(i.title)}</h3>
+            <h3><a href="${escapeHtml(i.url)}">${escapeHtml(i.title)}</a></h3>
             <p>${escapeHtml(i.summary)}</p>
             <p><strong>Eligibility:</strong> ${escapeHtml(i.eligibility || '')}</p>
           </div>
@@ -252,7 +252,7 @@
               <span class="tag">${escapeHtml(j.type || 'Full-time')}</span>
               <span class="tag">${escapeHtml(j.exp || '0–2 Years')}</span>
             </div>
-            <h3>${escapeHtml(j.title)}</h3>
+            <h3><a href="${escapeHtml(j.url)}">${escapeHtml(j.title)}</a></h3>
             <p>${escapeHtml(j.summary)}</p>
             <p><strong>Location:</strong> ${escapeHtml(j.location || 'On-site / Hybrid')}</p>
           </div>
@@ -267,6 +267,14 @@
     }
   }
 
+  function applyStoredPrefill() {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem('nylePrefill'));
+      sessionStorage.removeItem('nylePrefill');
+      if (stored) setEnquiryType(stored[0], stored[1]);
+    } catch {}
+  }
+
   for (const tab of typeTabs) {
     tab.addEventListener('click', () => setEnquiryType(tab.dataset.type));
   }
@@ -274,6 +282,13 @@
   document.addEventListener('click', (ev) => {
     const trigger = ev.target.closest('[data-prefill-type]');
     if (!trigger) return;
+    if (!enquiryForm) {
+      /* The form is on the home page: remember the choice and apply it there. */
+      try {
+        sessionStorage.setItem('nylePrefill', JSON.stringify([trigger.dataset.prefillType, trigger.dataset.prefillProgram]));
+      } catch {}
+      return;
+    }
     setEnquiryType(trigger.getAttribute('data-prefill-type'), trigger.getAttribute('data-prefill-program'));
   });
 
@@ -282,6 +297,7 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data) catalogData = data;
+        if (data && enquiryForm) applyStoredPrefill();
       })
       .catch(() => {});
   }
